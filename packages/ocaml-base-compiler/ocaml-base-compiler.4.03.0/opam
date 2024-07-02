@@ -47,7 +47,7 @@ url {
     "md5=4ddf4977de7708f11adad692c63e87ec"
   ]
 }
-patches: ["fix-gcc10.patch" "gpr1330.patch" "alt-signal-stack.patch"]
+patches: ["fix-gcc10.patch" "gpr1330.patch" "alt-signal-stack.patch" "fix-gcc14.patch"]
 available: !(os = "macos" & arch = "arm64")
 extra-source "alt-signal-stack.patch" {
   src: "https://github.com/ocaml/ocaml/commit/a8b2cc3b40f5269ce8525164ec2a63b35722b22b.patch?full_index=1"
@@ -65,6 +65,11 @@ extra-source "fix-gcc10.patch" {
     "md5=4370afea8ee2dea768b0fcba52394a2f"
   ]
 }
+extra-source "fix-gcc14.patch" {
+  src: "https://github.com/ocaml-opam/ocaml/commit/e0e35af947dc61861e257a4e113c6980c4a863d0.patch?full_index=1"
+  checksum: "sha256=0445733b4b632f7963fff649452c2095ae87877ae2e01c23dd14fc5ee6d7caa6"
+}
+
 x-opam-repository-commit-hash-at-time-of-archiving:
   "622e2cd03db68197f7299596fa614b2f91aa9260"
 x-reason-for-archiving: ["ocaml-version"]
