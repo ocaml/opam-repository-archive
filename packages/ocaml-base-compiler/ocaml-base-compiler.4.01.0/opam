@@ -45,6 +45,7 @@ patches: [
   "bd7fa181cb64742c3b6cbb8ee13436554eb18cd7...fix-clang-build.diff"
   "fix-gcc10.patch"
   "alt-signal-stack.patch"
+  "fix-gcc14.patch"
 ]
 url {
   src: "http://caml.inria.fr/pub/distrib/ocaml-4.01/ocaml-4.01.0.tar.gz"
@@ -74,6 +75,11 @@ extra-source "fix-gcc10.patch" {
     "md5=a5ee5f90499987223ca8c13896fa2c4c"
   ]
 }
+extra-source "fix-gcc14.patch" {
+  src: "https://github.com/ocaml-opam/ocaml/commit/a4cdfb000614f66dbe0ce4c81c0ae5d0698c6bed.patch?full_index=1"
+  checksum: "sha256=dfa245cb36f3aa6b19318016734d17b6710c782b78e1f9a440b2093da28740bd"
+}
+
 x-opam-repository-commit-hash-at-time-of-archiving:
   "622e2cd03db68197f7299596fa614b2f91aa9260"
 x-reason-for-archiving: ["ocaml-version"]

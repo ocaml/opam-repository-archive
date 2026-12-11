@@ -48,9 +48,13 @@ post-messages: [
    to force a sequential build instead."
   {failure & jobs > 1 & os != "cygwin" & opam-version >= "2.0.5"}
 ]
-patches: ["fix-gcc10.patch" "alt-signal-stack.patch"]
+patches: ["fix-gcc15.patch" "fix-gcc10.patch" "alt-signal-stack.patch"]
 available: os = "linux" & arch = "x86_64"
 license: "LGPL-2.1-or-later WITH OCaml-LGPL-linking-exception"
+extra-source "fix-gcc15.patch" {
+  src: "https://github.com/ocaml-opam/ocaml/commit/fb40eabdc0ba9363950a1ba276e5c612248fa384.patch?full_index=1"
+  checksum: "sha256=6c2a30ef753bd2bceadfed6ff137f13c71fb43280062ca31d2561a277feb50aa"
+}
 extra-source "alt-signal-stack.patch" {
   src: "https://github.com/ocaml/ocaml/commit/17df117b4939486d3285031900587afce5262c8c.patch?full_index=1"
   checksum: "sha256=92d747e6a9edffbe178d7c356a271c34f1c9e7597548ae8d6defc0815c56315a"
